@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أطلس البرامج — برامج الجامعات المصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0c1f24;
+      --ink-soft: #1a353c;
+      --paper: #f4f8f9;
+      --line: rgba(12, 31, 36, 0.12);
+      --accent: #c45c26;
+      --accent-soft: #f3ddd0;
+      --teal: #1f6f78;
+      --teal-bright: #2a9aa5;
+      --muted: #5a7278;
+      --chip: #fff;
+      --radius: 10px;
+      --font-display: "Noto Naskh Arabic", "Amiri", serif;
+      --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 90% -10%, rgba(42,154,165,0.18), transparent 55%),
+        radial-gradient(900px 500px at 0% 0%, rgba(196,92,38,0.12), transparent 50%),
+        linear-gradient(180deg, #dce9ec 0%, var(--paper) 40%, #eef4f5 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .hero { padding: 2.5rem 0 1.75rem; animation: rise 0.7s ease both; }
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand span { color: var(--teal); }
+    .tagline {
+      margin-top: 0.75rem;
+      max-width: 36rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      backdrop-filter: blur(6px);
+      animation: rise 0.7s ease both;
+    }
+    .stat-pill:nth-child(2) { animation-delay: 0.08s; }
+    .stat-pill:nth-child(3) { animation-delay: 0.16s; }
+    .stat-pill strong { font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+    .panel {
+      margin-top: 1.75rem;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      backdrop-filter: blur(10px);
+      animation: rise 0.75s ease 0.12s both;
+    }
+    .search-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 720px) {
+      .search-row {
+        grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+        align-items: end;
+      }
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="search"], select {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 0.7rem 0.85rem;
+      font: 500 0.95rem var(--font-body);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="search"]:focus, select:focus {
+      border-color: var(--teal-bright);
+      box-shadow: 0 0 0 3px rgba(42,154,165,0.18);
+    }
+    .reset-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-soft);
+      font: 600 0.9rem var(--font-body);
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      height: fit-content;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .reset-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .cats { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cat {
+      border: 1px solid var(--line);
+      background: var(--chip);
+      color: var(--ink-soft);
+      font: 500 0.84rem var(--font-body);
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .cat:hover { transform: translateY(-1px); border-color: var(--teal); }
+    .cat.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .cat .n { opacity: 0.65; margin-inline-start: 0.25rem; font-variant-numeric: tabular-nums; }
+    .cat.active .n { opacity: 0.8; }
+    .meta-bar {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .meta-bar strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .view-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 0.4rem 0.75rem;
+      font: 600 0.82rem var(--font-body);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .view-toggle button.on { background: var(--teal); color: #fff; }
+    .results { margin-top: 1rem; animation: rise 0.8s ease 0.18s both; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    thead th {
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      background: rgba(12,31,36,0.03);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      font-weight: 600;
+    }
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    tbody tr { transition: background 0.12s; animation: fadeRow 0.35s ease both; }
+    tbody tr:hover { background: rgba(42,154,165,0.06); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .spec-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: rgba(42,154,165,0.12);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+    .type-tag { font-size: 0.8rem; color: var(--muted); }
+    .program-name { font-weight: 600; color: var(--ink); }
+    .inst-name { color: var(--ink-soft); }
+    .loc { color: var(--muted); font-size: 0.88rem; }
+    .groups { display: flex; flex-direction: column; gap: 1rem; }
+    .group {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(12,31,36,0.03);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      user-select: none;
+    }
+    .group-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .group-head .count { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .group-body { padding: 0.25rem 0; }
+    .group.collapsed .group-body { display: none; }
+    .item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+      padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .item:last-child { border-bottom: 0; }
+    @media (min-width: 700px) {
+      .item {
+        grid-template-columns: 1.4fr 1fr 0.8fr;
+        gap: 1rem;
+        align-items: baseline;
+      }
+    }
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.7);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+    }
+    .scroll-hint {
+      max-height: min(70vh, 820px);
+      overflow: auto;
+      border-radius: 14px;
+    }
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes fadeRow {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    mark {
+      background: rgba(196,92,38,0.22);
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1 class="brand">أطلس <span>البرامج</span></h1>
+      <p class="tagline">تصفّح برامج الجامعات والمعاهد المصرية حسب التخصص ونوع المؤسسة والموقع — مع بحث وتصفية فورية.</p>
+      <div class="cta-row" id="heroStats"></div>
+    </header>
+
+    <section class="panel" aria-label="عوامل التصفية">
+      <div class="search-row">
+        <label>
+          بحث
+          <input type="search" id="q" placeholder="برنامج، جامعة، أو مدينة…" autocomplete="off" />
+        </label>
+        <label>
+          نوع المؤسسة
+          <select id="type"><option value="">كل الأنواع</option></select>
+        </label>
+        <label>
+          الموقع
+          <select id="location"><option value="">كل المواقع</option></select>
+        </label>
+        <label>
+          الجامعة / المؤسسة
+          <select id="institution"><option value="">كل المؤسسات</option></select>
+        </label>
+        <button type="button" class="reset-btn" id="reset">مسح</button>
+      </div>
+      <div class="cats" id="cats" aria-label="التخصصات"></div>
+      <div class="meta-bar">
+        <div id="resultMeta">عرض <strong>0</strong> برنامج</div>
+        <div class="view-toggle" role="group" aria-label="طريقة العرض">
+          <button type="button" id="viewTable" class="on">جدول</button>
+          <button type="button" id="viewGroup">حسب التخصص</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="results"></section>
+    <footer>المصدر: قائمة البرامج حسب التخصص والموقع</footer>
+  </div>
+
+  <script>
+    const DATA = {"programs": [{"specialty": "السياحة والفنادق", "type": "جامعة", "institution": "جامعة حلوان", "program": "السياحة والفنادق - تعليم تعاوني", "location": "حلوان / القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة حلوان", "program": "التربية الموسيقية", "location": "حلوان / القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة حلوان", "program": "الآداب", "location": "حلوان / القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة حلوان", "program": "الآداب - انتساب موجه", "location": "حلوان / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "جامعة", "institution": "جامعة حلوان", "program": "الاقتصاد المنزلي", "location": "حلوان / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "جامعة", "institution": "جامعة حلوان", "program": "التجارة وإدارة الأعمال - انتساب موجه", "location": "حلوان / القاهرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة حلوان", "program": "التربية (التعليم الابتدائي)", "location": "حلوان / القاهرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة حلوان", "program": "التربية", "location": "حلوان / القاهرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة حلوان", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "حلوان / القاهرة"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة حلوان", "program": "الحقوق", "location": "حلوان / القاهرة"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة حلوان", "program": "الحقوق - انتساب موجه", "location": "حلوان / القاهرة"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة حلوان", "program": "الخدمة الاجتماعية", "location": "حلوان / القاهرة"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة حلوان", "program": "الخدمة الاجتماعية - انتساب موجه", "location": "حلوان / القاهرة"}, {"specialty": "الفنون والتصميم", "type": "جامعة", "institution": "جامعة حلوان", "program": "الفنون الجميلة (فنون)", "location": "حلوان / القاهرة"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة القاهرة", "program": "الآثار", "location": "الجيزة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة القاهرة", "program": "الآداب", "location": "الجيزة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة القاهرة", "program": "الآداب - انتساب موجه", "location": "الجيزة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة القاهرة", "program": "دار العلوم", "location": "الجيزة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة القاهرة", "program": "تربية الطفولة المبكرة", "location": "الجيزة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "جامعة", "institution": "جامعة القاهرة", "program": "التجارة", "location": "الجيزة"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة القاهرة", "program": "الحقوق", "location": "الجيزة"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة القاهرة", "program": "الحقوق - انتساب موجه", "location": "الجيزة"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة عين شمس", "program": "الآثار", "location": "القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة عين شمس", "program": "الآداب", "location": "القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة عين شمس", "program": "الآداب - انتساب موجه", "location": "القاهرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة عين شمس", "program": "التربية (التعليم الابتدائي)", "location": "القاهرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة عين شمس", "program": "التربية", "location": "القاهرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة عين شمس", "program": "التربية النوعية", "location": "القاهرة"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة عين شمس", "program": "الحقوق", "location": "القاهرة"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة عين شمس", "program": "الحقوق - انتساب موجه", "location": "القاهرة"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة عين شمس", "program": "الزراعة", "location": "القاهرة"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة الفيوم", "program": "الآثار", "location": "الفيوم"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "الآداب", "location": "الفيوم"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "الآداب - انتساب موجه", "location": "الفيوم"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "دار العلوم", "location": "الفيوم"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "دار العلوم - انتساب موجه", "location": "الفيوم"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "التربية (التعليم الابتدائي)", "location": "الفيوم"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "التربية", "location": "الفيوم"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "الفيوم"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "التربية النوعية", "location": "الفيوم"}, {"specialty": "السياحة والفنادق", "type": "جامعة", "institution": "جامعة الفيوم", "program": "تشغيل المطاعم - تعليم تعاوني", "location": "الفيوم"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "الخدمة الاجتماعية", "location": "الفيوم"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "الخدمة الاجتماعية - انتساب موجه", "location": "الفيوم"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة الفيوم", "program": "الزراعة", "location": "الفيوم"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "الآداب - شبين الكوم", "location": "شبين الكوم / المنوفية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "الآداب - انتساب موجه - شبين الكوم", "location": "شبين الكوم / المنوفية"}, {"specialty": "إدارة الأعمال والتجارة", "type": "جامعة", "institution": "جامعة المنوفية", "program": "الاقتصاد المنزلي", "location": "شبين الكوم / المنوفية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "التربية (التعليم الابتدائي)", "location": "المنوفية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "التربية - شبين الكوم", "location": "المنوفية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "التربية الرياضية / علوم الرياضة - بنين - شبين الكوم", "location": "المنوفية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "التربية النوعية - أشمون", "location": "المنوفية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة المنوفية", "program": "الحقوق - شبين الكوم", "location": "شبين الكوم / المنوفية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة المنوفية", "program": "الحقوق - انتساب موجه - شبين الكوم", "location": "شبين الكوم / المنوفية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة المنوفية", "program": "الزراعة - شبين الكوم", "location": "شبين الكوم / المنوفية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الآداب", "location": "بني سويف"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الآداب - انتساب موجه", "location": "بني سويف"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "التربية (التعليم الابتدائي)", "location": "بني سويف"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "التربية", "location": "بني سويف"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "بني سويف"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "التربية النوعية", "location": "بني سويف"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "تربية الطفولة المبكرة", "location": "بني سويف"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الحقوق", "location": "بني سويف"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الحقوق - انتساب موجه", "location": "بني سويف"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الزراعة - ميدوم", "location": "بني سويف"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "علوم الأرض", "location": "بني سويف"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الخدمة الاجتماعية التنموية", "location": "بني سويف"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الخدمة الاجتماعية التنموية - انتساب موجه", "location": "بني سويف"}, {"specialty": "الفنون والتصميم", "type": "جامعة", "institution": "جامعة بني سويف", "program": "الفنون التطبيقية", "location": "بني سويف"}, {"specialty": "التكنولوجيا والعلوم التطبيقية", "type": "جامعة تكنولوجية", "institution": "جامعة السادس من أكتوبر التكنولوجية", "program": "تكنولوجيا الصناعة والطاقة - مسار علمي", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة أسوان", "program": "الآثار", "location": "أسوان"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة أسوان", "program": "الآداب", "location": "أسوان"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة أسوان", "program": "الآداب - انتساب موجه", "location": "أسوان"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة أسوان", "program": "دار العلوم", "location": "أسوان"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة أسوان", "program": "دار العلوم - انتساب موجه", "location": "أسوان"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسوان", "program": "التربية (التعليم الابتدائي)", "location": "أسوان"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسوان", "program": "التربية", "location": "أسوان"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسوان", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "أسوان"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسوان", "program": "التربية النوعية", "location": "أسوان"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة أسوان", "program": "تكنولوجيا المصايد", "location": "أسوان"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة أسوان", "program": "الزراعة والموارد الطبيعية", "location": "أسوان"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة أسوان", "program": "الحقوق", "location": "أسوان"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة أسوان", "program": "الخدمة الاجتماعية", "location": "أسوان"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة أسوان", "program": "الخدمة الاجتماعية - انتساب موجه", "location": "أسوان"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الآداب", "location": "أسيوط"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الآداب - انتساب موجه", "location": "أسيوط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "التربية (التعليم الابتدائي)", "location": "أسيوط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "التربية", "location": "أسيوط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "أسيوط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "تربية الطفولة المبكرة", "location": "أسيوط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "التربية النوعية", "location": "أسيوط"}, {"specialty": "التكنولوجيا والعلوم التطبيقية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "تكنولوجيا صناعة السكر والصناعات التكاملية", "location": "أسيوط"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الحقوق - انتساب موجه", "location": "أسيوط"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الخدمة الاجتماعية", "location": "أسيوط"}, {"specialty": "الخدمة الاجتماعية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الخدمة الاجتماعية - انتساب موجه", "location": "أسيوط"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الزراعة", "location": "أسيوط"}, {"specialty": "الفنون والتصميم", "type": "جامعة", "institution": "جامعة أسيوط", "program": "الفنون الجميلة (فنون)", "location": "أسيوط"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "الآداب", "location": "الإسكندرية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "الآداب - انتساب موجه", "location": "الإسكندرية"}, {"specialty": "السياحة والفنادق", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "السياحة والفنادق - تعليم تعاوني", "location": "الإسكندرية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "التربية (التعليم الابتدائي)", "location": "الإسكندرية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "التربية", "location": "الإسكندرية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "الإسكندرية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "التربية النوعية", "location": "الإسكندرية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "الحقوق", "location": "الإسكندرية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "الحقوق - انتساب موجه", "location": "الإسكندرية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "الزراعة", "location": "الإسكندرية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة الإسكندرية", "program": "الزراعة - سابا باشا", "location": "الإسكندرية"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة الأقصر", "program": "الآثار", "location": "الأقصر"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الأقصر", "program": "التربية (التعليم الابتدائي)", "location": "الأقصر"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الأقصر", "program": "التربية", "location": "الأقصر"}, {"specialty": "الفنون والتصميم", "type": "جامعة", "institution": "جامعة الأقصر", "program": "الفنون الجميلة (فنون)", "location": "الأقصر"}, {"specialty": "التكنولوجيا والعلوم التطبيقية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "التكنولوجيا والتنمية - علوم زراعية", "location": "الزقازيق / الشرقية"}, {"specialty": "التكنولوجيا والعلوم التطبيقية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "التكنولوجيا والتنمية - علوم مالية وإدارية", "location": "الزقازيق / الشرقية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "الآداب", "location": "الزقازيق / الشرقية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "الآداب - انتساب موجه", "location": "الزقازيق / الشرقية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "التربية (التعليم الابتدائي)", "location": "الزقازيق / الشرقية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "الزقازيق / الشرقية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "التربية النوعية", "location": "الزقازيق / الشرقية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "الحقوق - انتساب موجه", "location": "الزقازيق / الشرقية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة الزقازيق", "program": "الزراعة", "location": "الزقازيق / الشرقية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة السويس", "program": "الآداب والعلوم الإنسانية", "location": "السويس"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة السويس", "program": "الآداب والعلوم الإنسانية - انتساب موجه", "location": "السويس"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة السويس", "program": "التربية (التعليم الابتدائي)", "location": "السويس"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة السويس", "program": "التربية", "location": "السويس"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة السويس", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "السويس"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة السويس", "program": "التربية الفنية والنوعية", "location": "السويس"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة السويس", "program": "الثروة السمكية", "location": "السويس"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة العريش", "program": "الآداب - انتساب موجه", "location": "العريش / شمال سيناء"}, {"specialty": "إدارة الأعمال والتجارة", "type": "جامعة", "institution": "جامعة العريش", "program": "الاقتصاد المنزلي", "location": "العريش / شمال سيناء"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة العريش", "program": "الاستزراع السمكي والمصايد البحرية", "location": "العريش / شمال سيناء"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة العريش", "program": "العلوم الزراعية البيئية", "location": "العريش / شمال سيناء"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة العريش", "program": "التربية (التعليم الابتدائي)", "location": "العريش / شمال سيناء"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة العريش", "program": "التربية", "location": "العريش / شمال سيناء"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة العريش", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "العريش / شمال سيناء"}, {"specialty": "السياحة والفنادق", "type": "جامعة", "institution": "جامعة مدينة السادات", "program": "السياحة والفنادق - تعليم تعاوني", "location": "مدينة السادات / المنوفية"}, {"specialty": "السياحة والفنادق", "type": "جامعة", "institution": "جامعة مدينة السادات", "program": "السياحة والفنادق", "location": "مدينة السادات / المنوفية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة مدينة السادات", "program": "التربية (التعليم الابتدائي)", "location": "مدينة السادات / المنوفية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة مدينة السادات", "program": "التربية", "location": "مدينة السادات / المنوفية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنصورة", "program": "الآداب", "location": "المنصورة / الدقهلية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنصورة", "program": "الآداب - انتساب موجه", "location": "المنصورة / الدقهلية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنصورة", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "الدقهلية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنصورة", "program": "التربية النوعية", "location": "الدقهلية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنصورة", "program": "التربية النوعية - ميت غمر", "location": "الدقهلية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنصورة", "program": "التربية", "location": "الدقهلية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة المنصورة", "program": "الحقوق - انتساب موجه", "location": "المنصورة / الدقهلية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنيا", "program": "الآداب", "location": "المنيا"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنيا", "program": "الآداب - انتساب موجه", "location": "المنيا"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنيا", "program": "دار العلوم", "location": "المنيا"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة المنيا", "program": "دار العلوم - انتساب موجه", "location": "المنيا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنيا", "program": "التربية (التعليم الابتدائي)", "location": "المنيا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنيا", "program": "التربية", "location": "المنيا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنيا", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "المنيا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنيا", "program": "التربية الفنية", "location": "المنيا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة المنيا", "program": "التربية النوعية", "location": "المنيا"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة المنيا", "program": "الزراعة", "location": "المنيا"}, {"specialty": "الفنون والتصميم", "type": "جامعة", "institution": "جامعة المنيا", "program": "الفنون الجميلة (فنون)", "location": "المنيا"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الوادي الجديد", "program": "الآداب", "location": "الوادي الجديد"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة الوادي الجديد", "program": "الآداب - انتساب موجه", "location": "الوادي الجديد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الوادي الجديد", "program": "التربية (التعليم الابتدائي)", "location": "الوادي الجديد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الوادي الجديد", "program": "التربية", "location": "الوادي الجديد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة الوادي الجديد", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "الوادي الجديد"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة الوادي الجديد", "program": "الزراعة", "location": "الوادي الجديد"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة بورسعيد", "program": "الآداب", "location": "بورسعيد"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة بورسعيد", "program": "الآداب - انتساب موجه", "location": "بورسعيد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بورسعيد", "program": "التربية (التعليم الابتدائي)", "location": "بورسعيد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بورسعيد", "program": "التربية", "location": "بورسعيد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بورسعيد", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "بورسعيد"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة بورسعيد", "program": "التربية النوعية", "location": "بورسعيد"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة دمنهور", "program": "الآداب", "location": "دمنهور / البحيرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة دمنهور", "program": "الآداب - انتساب موجه", "location": "دمنهور / البحيرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمنهور", "program": "التربية (التعليم الابتدائي)", "location": "البحيرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمنهور", "program": "التربية", "location": "البحيرة"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمنهور", "program": "التربية النوعية - النوبارية", "location": "البحيرة"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة دمياط", "program": "الآثار", "location": "دمياط"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة دمياط", "program": "الآداب", "location": "دمياط"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة دمياط", "program": "الآداب - انتساب موجه", "location": "دمياط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمياط", "program": "التربية (التعليم الابتدائي)", "location": "دمياط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمياط", "program": "التربية", "location": "دمياط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمياط", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "دمياط"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة دمياط", "program": "التربية النوعية", "location": "دمياط"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة دمياط", "program": "الزراعة", "location": "دمياط"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة سوهاج", "program": "الآثار", "location": "سوهاج"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة سوهاج", "program": "الآداب", "location": "سوهاج"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة سوهاج", "program": "التربية (التعليم الابتدائي)", "location": "سوهاج"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة سوهاج", "program": "التربية", "location": "سوهاج"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة سوهاج", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "سوهاج"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة سوهاج", "program": "التربية النوعية", "location": "سوهاج"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة سوهاج", "program": "الزراعة", "location": "سوهاج"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة طنطا", "program": "الآداب", "location": "طنطا / الغربية"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة طنطا", "program": "الآداب - انتساب موجه", "location": "طنطا / الغربية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة طنطا", "program": "التربية (التعليم الابتدائي)", "location": "طنطا / الغربية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة طنطا", "program": "التربية", "location": "طنطا / الغربية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة طنطا", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "طنطا / الغربية"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة طنطا", "program": "التربية النوعية", "location": "طنطا / الغربية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة طنطا", "program": "الحقوق", "location": "طنطا / الغربية"}, {"specialty": "الحقوق", "type": "جامعة", "institution": "جامعة طنطا", "program": "الحقوق - انتساب موجه", "location": "طنطا / الغربية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة طنطا", "program": "الزراعة", "location": "طنطا / الغربية"}, {"specialty": "الآثار والتراث", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "الآثار", "location": "قنا"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "الآداب", "location": "قنا"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "الآداب - انتساب موجه", "location": "قنا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "التربية (التعليم الابتدائي)", "location": "قنا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "التربية", "location": "قنا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "التربية الرياضية / علوم الرياضة - بنين", "location": "قنا"}, {"specialty": "التربية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "التربية النوعية", "location": "قنا"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "جامعة", "institution": "جامعة جنوب الوادي - قنا", "program": "الزراعة", "location": "قنا"}, {"specialty": "الآثار والتراث", "type": "معهد عالي", "institution": "المعهد التكنولوجي العالي للسياحة والفنادق - المنيا", "program": "ترميم الآثار", "location": "المنيا"}, {"specialty": "الآثار والتراث", "type": "معهد عالي", "institution": "المعهد العالي لترميم الآثار - أبو قير", "program": "ترميم الآثار", "location": "أبو قير / الإسكندرية"}, {"specialty": "الآثار والتراث", "type": "معهد فني", "institution": "المعهد الفني لترميم الآثار - الأقصر", "program": "ترميم الآثار", "location": "الأقصر"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد التكنولوجي العالي للسياحة والفنادق - المنيا", "program": "السياحة", "location": "المنيا"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق والإرشاد السياحي - مصر الجديدة", "program": "السياحة والفنادق والإرشاد السياحي", "location": "مصر الجديدة / القاهرة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للدراسات النوعية - سياحة وفنادق", "program": "السياحة والفنادق", "location": "الجيزة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - الغردقة", "program": "السياحة والفنادق", "location": "الغردقة / البحر الأحمر"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - السادس من أكتوبر", "program": "السياحة والفنادق", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - الإسماعيلية", "program": "السياحة والفنادق", "location": "الإسماعيلية"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - السيوف", "program": "السياحة والفنادق", "location": "الإسكندرية"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق بالقاهرة - المقطم", "program": "السياحة والفنادق", "location": "المقطم / القاهرة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - إيجوث الإسكندرية", "program": "السياحة والفنادق", "location": "الإسكندرية"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - إيجوث الأقصر", "program": "السياحة والفنادق", "location": "الأقصر"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق والإرشاد السياحي - أبو قير", "program": "السياحة والفنادق والإرشاد السياحي", "location": "أبو قير / الإسكندرية"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "معهد الفراعنة العالي للسياحة والفنادق - المريوطية", "program": "السياحة والفنادق", "location": "الجيزة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد المصري العالي للسياحة والفنادق - مصر الجديدة", "program": "السياحة والفنادق", "location": "مصر الجديدة / القاهرة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للدراسات الفندقية والسياحية - دمياط الجديدة", "program": "دراسات فندقية وسياحية", "location": "دمياط الجديدة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "المعهد العالي للسياحة والفنادق - مدينة بدر", "program": "السياحة والفنادق", "location": "مدينة بدر / القاهرة"}, {"specialty": "السياحة والفنادق", "type": "معهد عالي", "institution": "معهد سيناء العالي للسياحة والفنادق - رأس سدر", "program": "السياحة والفنادق", "location": "رأس سدر / جنوب سيناء"}, {"specialty": "الإعلام والاتصال", "type": "أكاديمية", "institution": "أكاديمية أخبار اليوم", "program": "تكنولوجيا الصحافة", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "الإعلام والاتصال", "type": "أكاديمية", "institution": "الأكاديمية الدولية لعلوم الإعلام", "program": "علوم الإعلام", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "الإعلام والاتصال", "type": "معهد عالي", "institution": "المعهد العالي الجزيرة للاتصال والإعلام", "program": "الاتصال والإعلام", "location": "المقطم / القاهرة"}, {"specialty": "الإعلام والاتصال", "type": "معهد عالي", "institution": "المعهد العالي للإعلام وفنون الاتصال", "program": "الإعلام وفنون الاتصال", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "الإعلام والاتصال", "type": "معهد عالي", "institution": "المعهد الدولي العالي للإعلام - الشروق", "program": "الإعلام", "location": "الشروق / القاهرة"}, {"specialty": "الإعلام والاتصال", "type": "معهد عالي", "institution": "المعهد الكندي العالي لتكنولوجيا الإعلام", "program": "تكنولوجيا الإعلام", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "الإعلام والاتصال", "type": "معهد عالي", "institution": "المعهد العالي للإعلام بالإسكندرية - سموحة", "program": "الإعلام", "location": "سموحة / الإسكندرية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "معهد عالي", "institution": "المعهد العالي للتعاون الزراعي - شبرا الخيمة", "program": "التعاون الزراعي", "location": "شبرا الخيمة / القليوبية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "معهد عالي", "institution": "المعهد العالي للتعاون الزراعي - شبرا الخيمة", "program": "المسار التربوي", "location": "شبرا الخيمة / القليوبية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "معهد عالي", "institution": "المعهد العالي للتعاون الزراعي - شبرا الخيمة", "program": "التسويق الدولي", "location": "شبرا الخيمة / القليوبية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "معهد عالي", "institution": "المعهد العالي للتعاون الزراعي - شبرا الخيمة", "program": "نظم المعلومات الزراعية", "location": "شبرا الخيمة / القليوبية"}, {"specialty": "الزراعة والموارد الطبيعية", "type": "معهد عالي", "institution": "المعهد العالي للتعاون والإرشاد الزراعي - أسيوط", "program": "التعاون والإرشاد الزراعي", "location": "أسيوط"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "أكاديمية", "institution": "الأكاديمية الحديثة - المعادي", "program": "نظم معلومات إدارية", "location": "المعادي / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي الجزيرة", "program": "الحاسب ونظم المعلومات الإدارية", "location": "المقطم / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "معهد الدلتا العالي للحاسبات", "program": "نظم معلومات إدارية", "location": "المنصورة / الدقهلية"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للعلوم الإدارية - بلقاس", "program": "نظم معلومات إدارية", "location": "بلقاس / الدقهلية"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للإدارة - كفر الشيخ", "program": "نظم المعلومات", "location": "كفر الشيخ"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للتسويق - التجمع الأول", "program": "نظم المعلومات", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للحاسب والإدارة ونظم المعلومات - الزرقا", "program": "نظم معلومات إدارية", "location": "الزرقا / دمياط"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للحاسبات ونظم المعلومات - التجمع الأول", "program": "الحاسبات ونظم المعلومات", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للدراسات النوعية - الجيزة", "program": "نظم معلومات إدارية", "location": "الجيزة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للإدارة والحاسب - رأس البر", "program": "نظم المعلومات", "location": "رأس البر / دمياط"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للحاسب - كينج مريوط", "program": "نظم معلومات إدارية", "location": "كينج مريوط / الإسكندرية"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للحاسب ونظم المعلومات - التجمع الخامس", "program": "نظم المعلومات", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للحاسبات - الشروق", "program": "نظم معلومات إدارية", "location": "الشروق / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للحاسبات والمعلومات - طنطا", "program": "نظم المعلومات", "location": "طنطا / الغربية"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للدراسات المتقدمة - القطامية", "program": "نظم معلومات إدارية", "location": "القطامية / القاهرة"}, {"specialty": "الحاسبات وتكنولوجيا المعلومات", "type": "معهد عالي", "institution": "المعهد العالي للدراسات المتقدمة - الهرم", "program": "نظم معلومات إدارية", "location": "الهرم / الجيزة"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "معهد الدلتا العالي للخدمة الاجتماعية", "program": "الخدمة الاجتماعية", "location": "المنصورة / الدقهلية"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - أسوان", "program": "الخدمة الاجتماعية", "location": "أسوان"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - بورسعيد", "program": "الخدمة الاجتماعية", "location": "بورسعيد"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - السادس من أكتوبر", "program": "الخدمة الاجتماعية", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - بنها", "program": "الخدمة الاجتماعية", "location": "بنها / القليوبية"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - سوهاج", "program": "الخدمة الاجتماعية", "location": "سوهاج"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - أسوان، فرع قنا", "program": "الخدمة الاجتماعية", "location": "قنا"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية بالإسكندرية", "program": "الخدمة الاجتماعية", "location": "الإسكندرية"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية بالقاهرة", "program": "الخدمة الاجتماعية", "location": "القاهرة"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - كفر صقر", "program": "الخدمة الاجتماعية", "location": "كفر صقر / الشرقية"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - كفر الشيخ", "program": "الخدمة الاجتماعية", "location": "كفر الشيخ"}, {"specialty": "الخدمة الاجتماعية", "type": "معهد عالي", "institution": "المعهد العالي للخدمة الاجتماعية - دمنهور", "program": "الخدمة الاجتماعية", "location": "دمنهور / البحيرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للإدارة والمحاسبة - أخميم", "program": "الإدارة والمحاسبة", "location": "أخميم / سوهاج"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد الدولي العالي للغات والترجمة الفورية", "program": "التجارة بالإنجليزية", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "أكاديمية", "institution": "أكاديمية أخبار اليوم", "program": "العلوم الإدارية - إنجليزي", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "أكاديمية", "institution": "الأكاديمية الحديثة - المعادي", "program": "الاقتصاد والإدارة والمحاسبة", "location": "المعادي / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "أكاديمية", "institution": "الأكاديمية الدولية للهندسة وعلوم الإعلام", "program": "إدارة الأعمال", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد التكنولوجي العالي - العاشر من رمضان / مطروح", "program": "الإدارة", "location": "مرسى مطروح"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد التكنولوجي العالي - العاشر من رمضان", "program": "إدارة الأعمال", "location": "العاشر من رمضان / الشرقية"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي الجزيرة", "program": "التجارة", "location": "المقطم / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للعلوم الإدارية - بلقاس", "program": "العلوم الإدارية", "location": "بلقاس / الدقهلية"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للإدارة - كفر الشيخ", "program": "الإدارة والمحاسبة", "location": "كفر الشيخ"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد الكندي العالي - التجمع الخامس", "program": "تكنولوجيا الإدارة", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للتسويق - التجمع الأول", "program": "التسويق", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للتسويق - التجمع الأول", "program": "المحاسبة", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للدراسات المتقدمة - الهرم", "program": "التجارة والمحاسبة", "location": "الهرم / الجيزة"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للإدارة والحاسب - رأس البر", "program": "العلوم التجارية", "location": "رأس البر / دمياط"}, {"specialty": "إدارة الأعمال والتجارة", "type": "معهد عالي", "institution": "المعهد العالي للحاسب ونظم المعلومات - التجمع الخامس", "program": "الإدارة", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "معهد عالي", "institution": "المعهد الدولي العالي للغات والترجمة - التجمع الخامس", "program": "اللغات والترجمة", "location": "القاهرة الجديدة / القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "معهد عالي", "institution": "المعهد العالي للغات - شيراتون", "program": "اللغات", "location": "شيراتون / القاهرة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "معهد عالي", "institution": "المعهد العالي للغات - السادس من أكتوبر", "program": "اللغات", "location": "السادس من أكتوبر / الجيزة"}, {"specialty": "الآداب والعلوم الإنسانية", "type": "معهد عالي", "institution": "المعهد العالي للغات - مصر الجديدة", "program": "اللغات", "location": "مصر الجديدة / القاهرة"}, {"specialty": "التكنولوجيا والعلوم التطبيقية", "type": "جامعة تكنولوجية", "institution": "جامعة شرق بورسعيد التكنولوجية", "program": "تكنولوجيا الصناعة والطاقة - مسار علمي", "location": "شرق بورسعيد / بورسعيد"}, {"specialty": "السياحة والفنادق", "type": "جامعة تكنولوجية", "institution": "جامعة طيبة التكنولوجية", "program": "تكنولوجيا الخدمات الفندقية والسياحية", "location": "الأقصر"}]};
+
+    const state = {
+      q: '',
+      specialty: '',
+      type: '',
+      location: '',
+      institution: '',
+      view: 'table',
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const programs = DATA.programs;
+
+    function unique(key) {
+      return [...new Set(programs.map(p => p[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'ar'));
+    }
+
+    function fillSelect(el, values, allLabel) {
+      el.innerHTML = `<option value="">${allLabel}</option>` +
+        values.map(v => `<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
+
+    function highlight(text, q) {
+      const safe = escapeHtml(text);
+      if (!q) return safe;
+      const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+      return safe.replace(re, '<mark>$1</mark>');
+    }
+
+    function matches(p) {
+      if (state.specialty && p.specialty !== state.specialty) return false;
+      if (state.type && p.type !== state.type) return false;
+      if (state.location && p.location !== state.location) return false;
+      if (state.institution && p.institution !== state.institution) return false;
+      if (state.q) {
+        const hay = [p.specialty, p.type, p.institution, p.program, p.location].join(' ');
+        if (!hay.includes(state.q)) return false;
+      }
+      return true;
+    }
+
+    function filtered() { return programs.filter(matches); }
+
+    function renderHeroStats() {
+      const specs = unique('specialty').length;
+      const insts = unique('institution').length;
+      const locs = unique('location').length;
+      $('heroStats').innerHTML = `
+        <div class="stat-pill"><strong>${programs.length}</strong> برنامج</div>
+        <div class="stat-pill"><strong>${specs}</strong> تخصص</div>
+        <div class="stat-pill"><strong>${insts}</strong> مؤسسة · <strong>${locs}</strong> موقع</div>
+      `;
+    }
+
+    function renderCats() {
+      const counts = {};
+      programs.forEach(p => { counts[p.specialty] = (counts[p.specialty] || 0) + 1; });
+      const specs = Object.keys(counts).sort((a,b) => a.localeCompare(b, 'ar'));
+      $('cats').innerHTML = `
+        <button type="button" class="cat ${!state.specialty ? 'active' : ''}" data-spec="">الكل<span class="n">${programs.length}</span></button>
+        ${specs.map(s => `
+          <button type="button" class="cat ${state.specialty === s ? 'active' : ''}" data-spec="${escapeAttr(s)}">
+            ${escapeHtml(s)}<span class="n">${counts[s]}</span>
+          </button>
+        `).join('')}
+      `;
+      $('cats').querySelectorAll('.cat').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.specialty = btn.dataset.spec || '';
+          render();
+        });
+      });
+    }
+
+    function renderTable(rows) {
+      if (!rows.length) {
+        return `<div class="empty">لا توجد برامج مطابقة. جرّب مسح أحد الفلاتر أو توسيع البحث.</div>`;
+      }
+      const q = state.q;
+      return `<div class="scroll-hint"><table>
+        <thead>
+          <tr>
+            <th>التخصص</th>
+            <th>الكلية / البرنامج</th>
+            <th>المؤسسة</th>
+            <th>الموقع</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(p => `
+            <tr>
+              <td><span class="spec-tag">${escapeHtml(p.specialty)}</span></td>
+              <td>
+                <div class="program-name">${highlight(p.program, q)}</div>
+                <div class="type-tag">${escapeHtml(p.type)}</div>
+              </td>
+              <td class="inst-name">${highlight(p.institution, q)}</td>
+              <td class="loc">${highlight(p.location, q)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table></div>`;
+    }
+
+    function renderGroups(rows) {
+      if (!rows.length) {
+        return `<div class="empty">لا توجد برامج مطابقة. جرّب مسح أحد الفلاتر أو توسيع البحث.</div>`;
+      }
+      const map = new Map();
+      rows.forEach(p => {
+        if (!map.has(p.specialty)) map.set(p.specialty, []);
+        map.get(p.specialty).push(p);
+      });
+      const q = state.q;
+      const keys = [...map.keys()].sort((a,b) => a.localeCompare(b, 'ar'));
+      return `<div class="groups">${keys.map(spec => {
+        const items = map.get(spec);
+        const n = items.length;
+        const label = n === 1 ? 'برنامج واحد' : (n === 2 ? 'برنامجان' : `${n} برامج`);
+        return `<div class="group">
+          <div class="group-head">
+            <h3>${escapeHtml(spec)}</h3>
+            <span class="count">${label}</span>
+          </div>
+          <div class="group-body">
+            ${items.map(p => `
+              <div class="item">
+                <div>
+                  <div class="program-name">${highlight(p.program, q)}</div>
+                  <div class="type-tag">${escapeHtml(p.type)}</div>
+                </div>
+                <div class="inst-name">${highlight(p.institution, q)}</div>
+                <div class="loc">${highlight(p.location, q)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    function render() {
+      renderCats();
+      const rows = filtered();
+      $('resultMeta').innerHTML = `عرض <strong>${rows.length}</strong> من ${programs.length} برنامج`;
+      $('results').innerHTML = state.view === 'table' ? renderTable(rows) : renderGroups(rows);
+      if (state.view === 'group') {
+        $('results').querySelectorAll('.group-head').forEach(head => {
+          head.addEventListener('click', () => {
+            head.parentElement.classList.toggle('collapsed');
+          });
+        });
+      }
+      $('viewTable').classList.toggle('on', state.view === 'table');
+      $('viewGroup').classList.toggle('on', state.view === 'group');
+    }
+
+    function init() {
+      fillSelect($('type'), unique('type'), 'كل الأنواع');
+      fillSelect($('location'), unique('location'), 'كل المواقع');
+      fillSelect($('institution'), unique('institution'), 'كل المؤسسات');
+      renderHeroStats();
+      $('q').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
+      $('type').addEventListener('change', e => { state.type = e.target.value; render(); });
+      $('location').addEventListener('change', e => { state.location = e.target.value; render(); });
+      $('institution').addEventListener('change', e => { state.institution = e.target.value; render(); });
+      $('reset').addEventListener('click', () => {
+        state.q = state.specialty = state.type = state.location = state.institution = '';
+        $('q').value = '';
+        $('type').value = '';
+        $('location').value = '';
+        $('institution').value = '';
+        render();
+      });
+      $('viewTable').addEventListener('click', () => { state.view = 'table'; render(); });
+      $('viewGroup').addEventListener('click', () => { state.view = 'group'; render(); });
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
